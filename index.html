@@ -1,0 +1,1827 @@
+```html
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Salon m021 — Hair Studio Novi Sad</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --cream:#f4f0e9;
+    --dark:#11100f;
+    --black:#080808;
+    --gold:#b99a63;
+    --gold-light:#d7c091;
+    --muted:#8c8881;
+    --line:rgba(255,255,255,.12);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--black);
+    color:white;
+    font-family:"DM Sans",sans-serif;
+    overflow-x:hidden;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font-family:inherit;
+}
+
+/* NAVIGATION */
+
+.nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:88px;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:1000;
+    transition:.4s;
+}
+
+.nav.scrolled{
+    background:rgba(8,8,8,.92);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--line);
+}
+
+.logo{
+    font-family:"Playfair Display",serif;
+    font-size:27px;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:var(--gold);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:34px;
+}
+
+.nav-links a{
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:#d3d0ca;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--gold-light);
+}
+
+.nav-book{
+    border:1px solid var(--gold);
+    padding:14px 21px;
+}
+
+.menu{
+    display:none;
+    font-size:27px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+}
+
+.hero-bg{
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5,5,5,.90),
+            rgba(5,5,5,.58),
+            rgba(5,5,5,.18)
+        ),
+        url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=2200&q=90")
+        center/cover;
+
+    animation:heroZoom 10s ease forwards;
+}
+
+@keyframes heroZoom{
+    from{transform:scale(1.08)}
+    to{transform:scale(1)}
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    padding:150px 8%;
+    max-width:900px;
+}
+
+.eyebrow{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    color:var(--gold-light);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    margin-bottom:28px;
+}
+
+.eyebrow:before{
+    content:"";
+    width:40px;
+    height:1px;
+    background:var(--gold);
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(70px,10vw,145px);
+    line-height:.83;
+    font-weight:500;
+    letter-spacing:-4px;
+}
+
+.hero h1 span{
+    color:var(--gold-light);
+    font-style:italic;
+}
+
+.hero-text{
+    color:#c0bdb8;
+    max-width:500px;
+    line-height:1.9;
+    font-size:14px;
+    margin-top:32px;
+}
+
+.actions{
+    display:flex;
+    gap:14px;
+    margin-top:36px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px 27px;
+    border:1px solid var(--gold);
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transition:.35s;
+}
+
+.btn-gold{
+    background:var(--gold);
+    color:#111;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.btn-gold:hover{
+    background:var(--gold-light);
+}
+
+.hero-bottom{
+    position:absolute;
+    bottom:35px;
+    left:8%;
+    right:8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    z-index:3;
+}
+
+.hero-rating{
+    color:#bbb;
+    font-size:10px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.hero-rating strong{
+    color:var(--gold-light);
+    font-size:19px;
+}
+
+/* INTRO */
+
+.intro{
+    background:var(--cream);
+    color:#171514;
+    padding:130px 8%;
+}
+
+.intro-grid{
+    display:grid;
+    grid-template-columns:.85fr 1.4fr;
+    gap:110px;
+    align-items:center;
+}
+
+.label{
+    color:var(--gold);
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:9px;
+    margin-bottom:20px;
+}
+
+.intro h2{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(55px,7vw,95px);
+    line-height:.88;
+    font-weight:500;
+}
+
+.intro h2 em{
+    color:#9d8b70;
+}
+
+.intro-text{
+    color:#605c56;
+    max-width:620px;
+    line-height:2;
+    font-size:15px;
+}
+
+.signature{
+    margin-top:30px;
+    font-family:"Playfair Display",serif;
+    font-style:italic;
+    font-size:25px;
+}
+
+/* SERVICES */
+
+.services{
+    background:#0d0c0b;
+    padding:125px 8%;
+}
+
+.heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin-bottom:70px;
+}
+
+.heading h2{
+    font-family:"Playfair Display",serif;
+    font-size:76px;
+    line-height:.9;
+    font-weight:500;
+}
+
+.heading p{
+    color:#77736e;
+    max-width:350px;
+    font-size:12px;
+    line-height:1.9;
+}
+
+.service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.service{
+    background:#141311;
+    border:1px solid rgba(255,255,255,.09);
+    padding:40px 34px;
+    min-height:315px;
+    position:relative;
+    overflow:hidden;
+    transition:.45s;
+}
+
+.service:after{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:0;
+    height:2px;
+    background:var(--gold);
+    transition:.5s;
+}
+
+.service:hover{
+    transform:translateY(-8px);
+    border-color:rgba(185,154,99,.45);
+}
+
+.service:hover:after{
+    width:100%;
+}
+
+.service-number{
+    color:#57534e;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+.service-icon{
+    font-size:28px;
+    margin-top:32px;
+}
+
+.service h3{
+    font-family:"Playfair Display",serif;
+    font-size:30px;
+    margin-top:22px;
+}
+
+.service p{
+    color:#77736e;
+    font-size:12px;
+    line-height:1.8;
+    margin-top:12px;
+}
+
+/* FEATURE */
+
+.feature{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:700px;
+}
+
+.feature-image{
+    background:
+        url("https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1500&q=90")
+        center/cover;
+}
+
+.feature-content{
+    background:#171513;
+    padding:100px 10%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.feature-content h2{
+    font-family:"Playfair Display",serif;
+    font-size:75px;
+    line-height:.85;
+    font-weight:500;
+}
+
+.feature-content h2 span{
+    color:var(--gold-light);
+    font-style:italic;
+}
+
+.feature-content p{
+    color:#85817b;
+    max-width:480px;
+    line-height:1.9;
+    font-size:13px;
+    margin-top:27px;
+}
+
+.benefits{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:35px;
+}
+
+.benefit{
+    border-top:1px solid var(--line);
+    padding-top:15px;
+}
+
+.benefit strong{
+    font-family:"Playfair Display",serif;
+    font-size:22px;
+    display:block;
+}
+
+.benefit span{
+    color:#66615b;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:8px;
+}
+
+/* PRICING */
+
+.pricing{
+    background:var(--cream);
+    color:#161412;
+    padding:125px 8%;
+}
+
+.price-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:70px;
+}
+
+.price-category h3{
+    font-family:"Playfair Display",serif;
+    font-size:35px;
+    font-weight:500;
+    margin-bottom:25px;
+}
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:18px 0;
+    border-bottom:1px solid #d6d0c6;
+}
+
+.price-row span:first-child{
+    font-size:13px;
+}
+
+.price{
+    color:#92784c;
+    font-weight:600;
+}
+
+/* GALLERY */
+
+.gallery{
+    display:grid;
+    grid-template-columns:1.3fr .7fr 1fr;
+    height:700px;
+}
+
+.gallery-item{
+    overflow:hidden;
+}
+
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.8s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.07);
+}
+
+/* TEAM */
+
+.team{
+    background:#0d0c0b;
+    padding:125px 8%;
+}
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.team-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.team-card img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    display:block;
+    filter:grayscale(15%);
+    transition:.7s;
+}
+
+.team-card:hover img{
+    transform:scale(1.04);
+}
+
+.team-info{
+    padding:20px 0;
+}
+
+.team-info h3{
+    font-family:"Playfair Display",serif;
+    font-size:25px;
+}
+
+.team-info p{
+    color:#716d67;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-top:6px;
+}
+
+/* REVIEWS */
+
+.reviews{
+    background:#11100f;
+    padding:130px 8%;
+    text-align:center;
+}
+
+.stars{
+    color:var(--gold);
+    letter-spacing:6px;
+    font-size:13px;
+}
+
+.review{
+    max-width:950px;
+    margin:35px auto;
+}
+
+.review p{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(32px,5vw,62px);
+    line-height:1.08;
+    font-weight:400;
+}
+
+.review-author{
+    color:#66615b;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    margin-top:30px;
+}
+
+/* BOOKING */
+
+.booking{
+    min-height:650px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+
+    background:
+        linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.78)),
+        url("https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=2200&q=90")
+        center/cover fixed;
+}
+
+.booking-content{
+    max-width:850px;
+}
+
+.booking h2{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(60px,8vw,110px);
+    line-height:.84;
+    font-weight:500;
+}
+
+.booking h2 span{
+    color:var(--gold-light);
+    font-style:italic;
+}
+
+.booking p{
+    color:#999;
+    max-width:530px;
+    margin:30px auto;
+    line-height:1.8;
+    font-size:13px;
+}
+
+/* CONTACT */
+
+.contact{
+    background:#0a0909;
+    padding:100px 8%;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.contact-card{
+    border:1px solid var(--line);
+    padding:40px 25px;
+    text-align:center;
+}
+
+.contact-icon{
+    color:var(--gold);
+    font-size:26px;
+}
+
+.contact-card h3{
+    font-family:"Playfair Display",serif;
+    font-size:27px;
+    margin-top:18px;
+}
+
+.contact-card p{
+    color:#777;
+    line-height:1.9;
+    font-size:11px;
+    margin-top:10px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#050505;
+    padding:70px 8% 25px;
+}
+
+.footer-top{
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    padding-bottom:55px;
+    border-bottom:1px solid var(--line);
+}
+
+.footer-logo{
+    font-family:"Playfair Display",serif;
+    font-size:48px;
+}
+
+.footer-logo span{
+    color:var(--gold);
+}
+
+.footer-desc{
+    color:#666;
+    max-width:300px;
+    line-height:1.8;
+    font-size:11px;
+}
+
+.footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    padding-top:22px;
+    color:#444;
+    font-size:9px;
+    letter-spacing:1px;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,.88);
+    backdrop-filter:blur(10px);
+    z-index:5000;
+    padding:20px;
+}
+
+.modal.active{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:570px;
+    background:#151311;
+    border:1px solid var(--line);
+    padding:45px;
+    position:relative;
+}
+
+.modal-box h2{
+    font-family:"Playfair Display",serif;
+    font-size:50px;
+    line-height:.9;
+}
+
+.modal-box p{
+    color:#777;
+    font-size:11px;
+    line-height:1.8;
+    margin:20px 0 25px;
+}
+
+.close{
+    position:absolute;
+    top:18px;
+    right:23px;
+    background:none;
+    border:none;
+    color:#aaa;
+    font-size:28px;
+    cursor:pointer;
+}
+
+.form-group{
+    margin-bottom:13px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:15px;
+    background:#0e0d0c;
+    border:1px solid #292622;
+    color:white;
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:var(--gold);
+}
+
+/* REVEAL */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:1s;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+
+    .nav{
+        height:72px;
+        padding:0 6%;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:72px;
+        left:0;
+        width:100%;
+        background:#090909;
+        flex-direction:column;
+        padding:30px;
+        gap:25px;
+        border-bottom:1px solid var(--line);
+    }
+
+    .nav-links.open{
+        display:flex;
+    }
+
+    .nav-book{
+        width:100%;
+        text-align:center;
+    }
+
+    .hero-content{
+        padding:140px 7% 150px;
+    }
+
+    .hero h1{
+        font-size:76px;
+    }
+
+    .hero-bottom{
+        left:7%;
+        right:7%;
+    }
+
+    .actions{
+        flex-direction:column;
+        max-width:250px;
+    }
+
+    .intro,
+    .services,
+    .pricing,
+    .team,
+    .reviews,
+    .contact{
+        padding:90px 7%;
+    }
+
+    .intro-grid{
+        grid-template-columns:1fr;
+        gap:55px;
+    }
+
+    .heading{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:25px;
+    }
+
+    .heading h2{
+        font-size:62px;
+    }
+
+    .service-grid{
+        grid-template-columns:1fr;
+    }
+
+    .feature{
+        grid-template-columns:1fr;
+    }
+
+    .feature-image{
+        min-height:450px;
+    }
+
+    .feature-content{
+        padding:75px 7%;
+    }
+
+    .feature-content h2{
+        font-size:62px;
+    }
+
+    .price-grid{
+        grid-template-columns:1fr;
+        gap:55px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr 1fr;
+        height:650px;
+    }
+
+    .gallery-item:last-child{
+        display:none;
+    }
+
+    .team-grid{
+        grid-template-columns:1fr;
+    }
+
+    .team-card img{
+        height:430px;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-top,
+    .footer-bottom{
+        flex-direction:column;
+    }
+
+    .modal-box{
+        padding:40px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+
+<nav class="nav" id="nav">
+
+    <a href="#" class="logo">
+        m<span>021</span>
+    </a>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links" id="links">
+
+        <a href="#about">O nama</a>
+        <a href="#services">Usluge</a>
+        <a href="#pricing">Cenovnik</a>
+        <a href="#team">Tim</a>
+        <a href="#contact">Kontakt</a>
+
+        <a href="#" class="nav-book"
+           onclick="openModal();return false;">
+           Zakaži termin
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-bg"></div>
+
+    <div class="hero-content reveal">
+
+        <div class="eyebrow">
+            Hair Studio · Novi Sad
+        </div>
+
+        <h1>
+            Lepota<br>
+            <span>u detalju.</span>
+        </h1>
+
+        <p class="hero-text">
+            Mesto gde profesionalna nega kose,
+            savremene tehnike i individualan pristup
+            stvaraju rezultat koji traje.
+        </p>
+
+        <div class="actions">
+
+            <a href="#services" class="btn btn-gold">
+                Pogledaj usluge
+            </a>
+
+            <a href="#" class="btn"
+               onclick="openModal();return false;">
+                Zakaži termin
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-bottom">
+
+        <div class="hero-rating">
+            <strong>4.4 ★</strong><br>
+            36 Google recenzija
+        </div>
+
+        <div class="hero-rating">
+            Jastrebаčka 49 · Novi Sad
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="intro reveal" id="about">
+
+    <div class="intro-grid">
+
+        <div>
+
+            <div class="label">
+                Naša filozofija
+            </div>
+
+            <h2>
+                Više od<br>
+                <em>frizure.</em>
+            </h2>
+
+        </div>
+
+        <div>
+
+            <p class="intro-text">
+                U našem salonu verujemo da dobra frizura počinje
+                slušanjem. Zato svakom klijentu pristupamo
+                individualno — od konsultacije do poslednjeg
+                detalja.
+
+                Naš cilj nije samo da izgledate dobro kada izađete
+                iz salona, već da budete zadovoljni svaki put kada
+                pogledate svoju kosu u ogledalu.
+            </p>
+
+            <div class="signature">
+                Salon m021
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+
+<section class="services reveal" id="services">
+
+    <div class="heading">
+
+        <div>
+
+            <div class="label">
+                Usluge
+            </div>
+
+            <h2>
+                Naše<br>
+                usluge
+            </h2>
+
+        </div>
+
+        <p>
+            Profesionalne usluge za žene i muškarce,
+            prilagođene vašem stilu, kosi i željama.
+        </p>
+
+    </div>
+
+
+    <div class="service-grid">
+
+        <div class="service">
+
+            <div class="service-number">01</div>
+
+            <div class="service-icon">✦</div>
+
+            <h3>
+                Šišanje
+            </h3>
+
+            <p>
+                Precizno šišanje i oblikovanje uz konsultaciju
+                prilagođenu vašem obliku lica i tipu kose.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-number">02</div>
+
+            <div class="service-icon">✧</div>
+
+            <h3>
+                Feniranje
+            </h3>
+
+            <p>
+                Profesionalno stilizovanje za svakodnevni izgled
+                ili posebne prilike.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-number">03</div>
+
+            <div class="service-icon">✦</div>
+
+            <h3>
+                Farbanje
+            </h3>
+
+            <p>
+                Savremene tehnike bojenja i individualno
+                odabrane nijanse za prirodan rezultat.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-number">04</div>
+
+            <div class="service-icon">✧</div>
+
+            <h3>
+                Balayage
+            </h3>
+
+            <p>
+                Suptilni prelivi, dimenzija i prirodan efekat
+                prilagođen vašoj kosi.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-number">05</div>
+
+            <div class="service-icon">✦</div>
+
+            <h3>
+                Muško šišanje
+            </h3>
+
+            <p>
+                Moderne i klasične frizure uz preciznu tehniku
+                i završno stilizovanje.
+            </p>
+
+        </div>
+
+
+        <div class="service">
+
+            <div class="service-number">06</div>
+
+            <div class="service-icon">✧</div>
+
+            <h3>
+                Nega kose
+            </h3>
+
+            <p>
+                Tretmani namenjeni hidrataciji, obnovi i
+                zdravijem izgledu kose.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURE -->
+
+<section class="feature reveal">
+
+    <div class="feature-image"></div>
+
+    <div class="feature-content">
+
+        <div class="label">
+            Naš standard
+        </div>
+
+        <h2>
+            Svaki detalj<br>
+            <span>se računa.</span>
+        </h2>
+
+        <p>
+            Od prvog razgovora do finalnog stilizovanja,
+            posvećeni smo detaljima. Koristimo profesionalne
+            proizvode i tehnike koje omogućavaju da rezultat
+            izgleda prirodno i elegantno.
+        </p>
+
+        <div class="benefits">
+
+            <div class="benefit">
+                <strong>01</strong>
+                <span>Individualan pristup</span>
+            </div>
+
+            <div class="benefit">
+                <strong>02</strong>
+                <span>Profesionalni proizvodi</span>
+            </div>
+
+            <div class="benefit">
+                <strong>03</strong>
+                <span>Savremene tehnike</span>
+            </div>
+
+            <div class="benefit">
+                <strong>04</strong>
+                <span>Pažnja prema detaljima</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PRICING -->
+
+<section class="pricing reveal" id="pricing">
+
+    <div class="heading">
+
+        <div>
+
+            <div class="label">
+                Cenovnik
+            </div>
+
+            <h2>
+                Izaberite<br>
+                svoju uslugu
+            </h2>
+
+        </div>
+
+        <p>
+            Primer premium prezentacije cenovnika.
+            Cene se mogu prilagoditi stvarnom salonu.
+        </p>
+
+    </div>
+
+
+    <div class="price-grid">
+
+        <div class="price-category">
+
+            <h3>
+                Žene
+            </h3>
+
+            <div class="price-row">
+                <span>Šišanje</span>
+                <span class="price">od 1.200 RSD</span>
+            </div>
+
+            <div class="price-row">
+                <span>Feniranje</span>
+                <span class="price">od 900 RSD</span>
+            </div>
+
+            <div class="price-row">
+                <span>Farbanje</span>
+                <span class="price">od 3.500 RSD</span>
+            </div>
+
+            <div class="price-row">
+                <span>Balayage</span>
+                <span class="price">od 6.000 RSD</span>
+            </div>
+
+        </div>
+
+
+        <div class="price-category">
+
+            <h3>
+                Muškarci
+            </h3>
+
+            <div class="price-row">
+                <span>Muško šišanje</span>
+                <span class="price">od 800 RSD</span>
+            </div>
+
+            <div class="price-row">
+                <span>Šišanje + brada</span>
+                <span class="price">od 1.200 RSD</span>
+            </div>
+
+            <div class="price-row">
+                <span>Mašinica</span>
+                <span class="price">od 700 RSD</span>
+            </div>
+
+            <div class="price-row">
+                <span>Stilizovanje</span>
+                <span class="price">od 500 RSD</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section class="gallery reveal">
+
+    <div class="gallery-item">
+
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1300&q=90">
+
+    </div>
+
+    <div class="gallery-item">
+
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=90">
+
+    </div>
+
+    <div class="gallery-item">
+
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=1300&q=90">
+
+    </div>
+
+</section>
+
+
+<!-- TEAM -->
+
+<section class="team reveal" id="team">
+
+    <div class="heading">
+
+        <div>
+
+            <div class="label">
+                Naš tim
+            </div>
+
+            <h2>
+                Ljudi<br>
+                iza rezultata
+            </h2>
+
+        </div>
+
+        <p>
+            Iskustvo, kreativnost i posvećenost svakom
+            klijentu čine naš tim.
+        </p>
+
+    </div>
+
+
+    <div class="team-grid">
+
+        <div class="team-card">
+
+            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1000&q=90">
+
+            <div class="team-info">
+
+                <h3>
+                    Hair Artist
+                </h3>
+
+                <p>
+                    Hair Stylist
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="team-card">
+
+            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1000&q=90">
+
+            <div class="team-info">
+
+                <h3>
+                    Color Specialist
+                </h3>
+
+                <p>
+                    Color & Balayage
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="team-card">
+
+            <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1000&q=90">
+
+            <div class="team-info">
+
+                <h3>
+                    Stylist
+                </h3>
+
+                <p>
+                    Styling & Care
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- REVIEWS -->
+
+<section class="reviews reveal">
+
+    <div class="label">
+        Utisci klijenata
+    </div>
+
+    <div class="stars">
+        ★★★★★
+    </div>
+
+    <div class="review">
+
+        <p>
+            “Brza usluga, profesionalan pristup
+            i divno osoblje. Sve preporuke!”
+        </p>
+
+        <div class="review-author">
+            — Zadovoljna klijentkinja
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- BOOKING -->
+
+<section class="booking reveal">
+
+    <div class="booking-content">
+
+        <div class="label">
+            Rezervišite svoj termin
+        </div>
+
+        <h2>
+            Vreme je za<br>
+            <span>novi izgled.</span>
+        </h2>
+
+        <p>
+            Odaberite uslugu i pošaljite nam zahtev.
+            Jedva čekamo da vas ugostimo.
+        </p>
+
+        <button class="btn btn-gold"
+                onclick="openModal()">
+            Zakaži termin
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                ⌖
+            </div>
+
+            <h3>
+                Lokacija
+            </h3>
+
+            <p>
+                Jastrebаčka 49<br>
+                Novi Sad
+            </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                ◷
+            </div>
+
+            <h3>
+                Radno vreme
+            </h3>
+
+            <p>
+                Pon — Pet<br>
+                10:00 — 20:00
+            </p>
+
+        </div>
+
+
+        <div class="contact-card">
+
+            <div class="contact-icon">
+                ☎
+            </div>
+
+            <h3>
+                Pozovite nas
+            </h3>
+
+            <p>
+                060 641 3028
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-top">
+
+        <div>
+
+            <div class="footer-logo">
+                m<span>021</span>
+            </div>
+
+            <div class="label">
+                Hair Studio · Novi Sad
+            </div>
+
+        </div>
+
+        <div class="footer-desc">
+
+            Profesionalna nega kose,
+            savremeni stil i individualan pristup.
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <div>
+            © 2026 Salon m021
+        </div>
+
+        <div>
+            Instagram · Novi Sad
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- BOOKING MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <button class="close"
+                onclick="closeModal()">
+            ×
+        </button>
+
+        <div class="label">
+            Rezervacija
+        </div>
+
+        <h2>
+            Zakažite<br>
+            termin.
+        </h2>
+
+        <p>
+            Popunite podatke i salon će vas kontaktirati
+            radi potvrde termina.
+        </p>
+
+
+        <form onsubmit="submitForm(event)">
+
+            <div class="form-group">
+                <input
+                    type="text"
+                    placeholder="Ime i prezime"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <input
+                    type="tel"
+                    placeholder="Broj telefona"
+                    required>
+            </div>
+
+            <div class="form-group">
+
+                <select required>
+
+                    <option value="">
+                        Izaberite uslugu
+                    </option>
+
+                    <option>
+                        Šišanje
+                    </option>
+
+                    <option>
+                        Feniranje
+                    </option>
+
+                    <option>
+                        Farbanje
+                    </option>
+
+                    <option>
+                        Balayage
+                    </option>
+
+                    <option>
+                        Muško šišanje
+                    </option>
+
+                    <option>
+                        Nega kose
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <input
+                    type="date"
+                    required>
+
+            </div>
+
+            <button
+                class="btn btn-gold"
+                style="width:100%;cursor:pointer;">
+
+                Pošalji zahtev
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* NAV */
+
+window.addEventListener("scroll",function(){
+
+    const nav =
+        document.getElementById("nav");
+
+    if(window.scrollY > 40){
+        nav.classList.add("scrolled");
+    }else{
+        nav.classList.remove("scrolled");
+    }
+
+});
+
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+    document
+        .getElementById("links")
+        .classList.toggle("open");
+
+}
+
+
+/* MODAL */
+
+function openModal(){
+
+    document
+        .getElementById("modal")
+        .classList.add("active");
+
+}
+
+function closeModal(){
+
+    document
+        .getElementById("modal")
+        .classList.remove("active");
+
+}
+
+
+window.addEventListener("click",function(e){
+
+    const modal =
+        document.getElementById("modal");
+
+    if(e.target === modal){
+        closeModal();
+    }
+
+});
+
+
+/* FORM */
+
+function submitForm(e){
+
+    e.preventDefault();
+
+    alert(
+        "Hvala! Vaš zahtev za termin je uspešno poslat."
+    );
+
+    closeModal();
+
+}
+
+
+/* REVEAL */
+
+const observer =
+    new IntersectionObserver(
+        function(entries){
+
+            entries.forEach(function(entry){
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        },
+        {
+            threshold:.12
+        }
+    );
+
+
+document
+    .querySelectorAll(".reveal")
+    .forEach(function(el){
+
+        observer.observe(el);
+
+    });
+
+</script>
+
+</body>
+</html>
+```
